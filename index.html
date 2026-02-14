@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Math Master Pro</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial;}
+    body{
+      background: radial-gradient(circle at top,#0f172a,#050816 70%);
+      color:white;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+    .container{
+      width:100%;
+      max-width:980px;
+      background: rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:22px;
+      padding:22px;
+      backdrop-filter: blur(10px);
+      box-shadow:0 20px 60px rgba(0,0,0,0.55);
+    }
+    h1{
+      font-size:30px;
+      text-align:center;
+      margin-bottom:6px;
+      letter-spacing:1px;
+    }
+    .sub{
+      text-align:center;
+      opacity:0.82;
+      margin-bottom:18px;
+      font-size:14px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+    }
+    @media(max-width:850px){
+      .grid{grid-template-columns:1fr;}
+    }
+    .card{
+      background: rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:18px;
+      padding:18px;
+    }
+    .card h2{
+      font-size:18px;
+      margin-bottom:10px;
+    }
+    label{
+      display:block;
+      font-size:13px;
+      margin-top:10px;
+      opacity:0.85;
+    }
+    input,select{
+      width:100%;
+      margin-top:6px;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.18);
+      background: rgba(0,0,0,0.25);
+      color:white;
+      outline:none;
+      font-size:14px;
+    }
+    input::placeholder{color:rgba(255,255,255,0.5);}
+    button{
+      margin-top:14px;
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:14px;
+      background: linear-gradient(90deg,#22c55e,#16a34a);
+      color:white;
+      font-size:15px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+    }
+    button:hover{transform:translateY(-1px);filter:brightness(1.1);}
+    .btn2{background: linear-gradient(90deg,#3b82f6,#2563eb);}
+    .btn3{background: linear-gradient(90deg,#f97316,#ea580c);}
+    .danger{background: linear-gradient(90deg,#ef4444,#b91c1c);}
+    .soft{background: linear-gradient(90deg,#a855f7,#7c3aed);}
+
+    .row{
+      display:flex;
+      gap:10px;
+      margin-top:10px;
+    }
+    .row button{margin-top:0;}
+    .hidden{display:none;}
+
+    .question{
+      font-size:22px;
+      margin:14px 0;
+      font-weight:800;
+      letter-spacing:0.5px;
+      text-align:center;
+    }
+
+    .mcq{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    @media(max-width:650px){
+      .mcq{grid-template-columns:1fr;}
+    }
+    .mcq button{
+      margin-top:0;
+      background: rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      font-weight:600;
+    }
+    .mcq button:hover{
+      filter:brightness(1.15);
+      transform:translateY(-1px);
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+    .stat{
+      padding:12px;
+      border-radius:16px;
+      background: rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.12);
+    }
+    .stat .t{font-size:12px;opacity:0.7;}
+    .stat .v{font-size:18px;font-weight:800;margin-top:4px;}
+
+    .msg{
+      text-align:center;
+      margin-top:10px;
+      font-size:14px;
+      min-height:18px;
+      opacity:0.95;
+    }
+    .good{color:#22c55e;}
+    .bad{color:#ef4444;}
+    .warn{color:#fbbf24;}
+
+    .history{
+      max-height:280px;
+      overflow:auto;
+      margin-top:10px;
+      padding-right:6px;
+    }
+    .history::-webkit-scrollbar{width:6px;}
+    .history::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,0.2);
+      border-radius:20px;
+    }
+    .log{
+      padding:10px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.1);
+      background: rgba(0,0,0,0.2);
+      margin-bottom:10px;
+      font-size:13px;
+      line-height:1.35;
+    }
+    .tag{
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:12px;
+      margin-top:8px;
+      background: rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      opacity:0.9;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:14px;
+      flex-wrap:wrap;
+    }
+    .who{
+      font-size:14px;
+      opacity:0.9;
+    }
+    .who b{color:#38bdf8;}
+
+    .tiny{
+      font-size:12px;
+      opacity:0.7;
+      margin-top:6px;
+    }
+
+    .toggleRow{
+      display:flex;
+      gap:10px;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.15);
+      background: rgba(0,0,0,0.25);
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:13px;
+      width:fit-content;
+    }
+    .chip input{
+      width:auto;
+      margin:0;
+      transform:scale(1.2);
+      accent-color:#22c55e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Math Master Pro</h1>
+    <div class="sub">Math + Theory Quiz • Sound Effects • Login • Save Score • Fun & Professional</div>
+
+    <!-- LOGIN -->
+    <div id="loginBox" class="grid">
+      <div class="card">
+        <h2>Login</h2>
+
+        <label>Your Name</label>
+        <input id="name" placeholder="Enter your name" />
+
+        <label>Your Class</label>
+        <select id="class">
+          <option value="">Select</option>
+          <option>8</option><option>9</option><option>10</option>
+          <option>11</option><option>12</option>
+          <option>BTech 1st Year</option>
+          <option>BTech 2nd Year</option>
+          <option>BTech 3rd Year</option>
+          <option>BTech 4th Year</option>
+        </select>
+
+        <button onclick="login()">Start Game</button>
+        <button class="btn2" onclick="quickDemo()">Quick Demo Login</button>
+        <div class="tiny">Tip: GitHub Pages needs file name as <b>index.html</b></div>
+      </div>
+
+      <div class="card">
+        <h2>Saved Players</h2>
+        <div class="sub" style="text-align:left;margin-bottom:8px;">
+          Pick a saved player and continue.
+        </div>
+        <select id="savedPlayers"></select>
+        <div class="row">
+          <button class="btn2" onclick="loadSaved()">Load</button>
+          <button class="danger" onclick="clearAll()">Clear All</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME -->
+    <div id="gameBox" class="hidden">
+      <div class="topbar">
+        <div class="who" id="whoText"></div>
+        <div class="row">
+          <button class="btn3" onclick="logout()">Logout</button>
+          <button class="danger" onclick="resetSession()">Reset Session</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- LEFT -->
+        <div class="card">
+          <h2>Quiz Panel</h2>
+
+          <label>Choose Mode</label>
+          <select id="mode" onchange="applyMode()">
+            <option value="normal">Normal (Balanced)</option>
+            <option value="speed">Speed Mode (Fast)</option>
+            <option value="hard">Hard Mode (Tricky)</option>
+            <option value="exam">Exam Mode (Mixed)</option>
+          </select>
+
+          <label>Question Type</label>
+          <select id="type" onchange="forceNewQuestion()">
+            <option value="mix">Mix (Math + Theory)</option>
+            <option value="math">Only Math</option>
+            <option value="theory">Only Theory</option>
+          </select>
+
+          <div class="toggleRow">
+            <div class="chip">
+              <input type="checkbox" id="soundOn" checked />
+              <span>Sound Effects</span>
+            </div>
+            <div class="chip">
+              <input type="checkbox" id="autoNext" checked />
+              <span>Auto Next</span>
+            </div>
+          </div>
+
+          <div class="question" id="questionText">Press Start</div>
+
+          <!-- Math Answer -->
+          <div id="mathArea">
+            <label>Your Answer</label>
+            <input id="answer" placeholder="Type answer..." onkeydown="enterSubmit(event)" />
+            <div class="row">
+              <button class="btn2" onclick="startGame()">Start</button>
+              <button onclick="checkAnswer()">Submit</button>
+            </div>
+          </div>
+
+          <!-- Theory MCQ -->
+          <div id="mcqArea" class="hidden">
+            <div class="mcq" id="mcqButtons"></div>
+            <div class="row">
+              <button class="btn2" onclick="startGame()">Start</button>
+              <button class="soft" onclick="skipQuestion()">Skip</button>
+            </div>
+          </div>
+
+          <div class="msg" id="msg"></div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="card">
+          <h2>Stats</h2>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="t">Score</div>
+              <div class="v" id="score">0</div>
+            </div>
+            <div class="stat">
+              <div class="t">Total Questions</div>
+              <div class="v" id="total">0</div>
+            </div>
+            <div class="stat">
+              <div class="t">Correct</div>
+              <div class="v" id="correct">0</div>
+            </div>
+            <div class="stat">
+              <div class="t">Accuracy</div>
+              <div class="v" id="accuracy">0%</div>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="t">Time Left</div>
+              <div class="v" id="timeLeft">--</div>
+            </div>
+            <div class="stat">
+              <div class="t">Best Score (Saved)</div>
+              <div class="v" id="bestScore">0</div>
+            </div>
+          </div>
+
+          <button class="btn3" onclick="saveProgress()">Save Progress</button>
+
+          <div class="tag" id="modeTag">Mode: Normal</div>
+
+          <h2 style="margin-top:14px;">History</h2>
+          <div class="history" id="history"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  // ---------- STORAGE ----------
+  const STORAGE_KEY = "math_master_pro_players_v2";
+
+  let currentUser = null;
+  let currentQuestion = null;
+  let timer = null;
+  let time = 0;
+  let isRunning = false;
+
+  let session = { score: 0, total: 0, correct: 0 };
+
+  // ---------- SOUND (NO EXTERNAL FILES) ----------
+  // WebAudio Beeps => GitHub pages pe 100% work karega (no mp3 needed)
+  let audioCtx = null;
+
+  function beep(freq=440, duration=0.12, type="sine", volume=0.05){
+    if(!document.getElementById("soundOn").checked) return;
+
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.value = freq;
+      g.gain.value = volume;
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start();
+      setTimeout(()=>{ o.stop(); }, duration*1000);
+    }catch(e){}
+  }
+
+  function sfxCorrect(){
+    beep(660,0.08,"sine",0.06);
+    setTimeout(()=>beep(880,0.10,"sine",0.06),80);
+  }
+  function sfxWrong(){
+    beep(220,0.12,"square",0.05);
+    setTimeout(()=>beep(160,0.18,"square",0.05),90);
+  }
+  function sfxTimeUp(){
+    beep(440,0.10,"triangle",0.05);
+    setTimeout(()=>beep(440,0.10,"triangle",0.05),140);
+    setTimeout(()=>beep(440,0.10,"triangle",0.05),280);
+  }
+
+  // ---------- PLAYERS ----------
+  function getPlayers(){
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  }
+  function setPlayers(players){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
+  }
+
+  function refreshSavedPlayers(){
+    const list = getPlayers();
+    const sel = document.getElementById("savedPlayers");
+    sel.innerHTML = "";
+
+    if(list.length === 0){
+      const op = document.createElement("option");
+      op.textContent = "No saved players";
+      op.value = "";
+      sel.appendChild(op);
+      return;
+    }
+
+    list.forEach((p, idx)=>{
+      const op = document.createElement("option");
+      op.value = idx;
+      op.textContent = `${p.name} (${p.className}) • Best: ${p.bestScore}`;
+      sel.appendChild(op);
+    });
+  }
+
+  // ---------- LOGIN ----------
+  function login(){
+    const name = document.getElementById("name").value.trim();
+    const className = document.getElementById("class").value;
+
+    if(!name || !className){
+      alert("Please enter Name and Class!");
+      return;
+    }
+
+    const players = getPlayers();
+    let player = players.find(p => p.name.toLowerCase() === name.toLowerCase() && p.className === className);
+
+    if(!player){
+      player = {
+        name,
+        className,
+        bestScore: 0,
+        bestAccuracy: 0,
+        totalPlayed: 0,
+        lastPlayed: new Date().toLocaleString()
+      };
+      players.push(player);
+      setPlayers(players);
+    }
+
+    currentUser = player;
+    openGame();
+  }
+
+  function quickDemo(){
+    document.getElementById("name").value = "Demo Player";
+    document.getElementById("class").value = "BTech 1st Year";
+    login();
+  }
+
+  function loadSaved(){
+    const idx = document.getElementById("savedPlayers").value;
+    if(idx === "") return;
+    const players = getPlayers();
+    currentUser = players[Number(idx)];
+    openGame();
+  }
+
+  function openGame(){
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("gameBox").classList.remove("hidden");
+
+    document.getElementById("whoText").innerHTML = `Logged in as <b>${currentUser.name}</b> • Class <b>${currentUser.className}</b>`;
+    document.getElementById("bestScore").textContent = currentUser.bestScore;
+
+    resetSession();
+    applyMode();
+    refreshSavedPlayers();
+  }
+
+  function logout(){
+    stopTimer();
+    currentUser = null;
+    document.getElementById("gameBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+    document.getElementById("msg").textContent = "";
+    refreshSavedPlayers();
+  }
+
+  function clearAll(){
+    if(confirm("Clear all saved players?")){
+      localStorage.removeItem(STORAGE_KEY);
+      refreshSavedPlayers();
+      alert("All players cleared!");
+    }
+  }
+
+  // ---------- THEORY QUESTIONS ----------
+  // MCQ based, for students (math basics + reasoning)
+  const THEORY = [
+    {
+      q: "Which of these is a prime number?",
+      options: ["21", "29", "39", "51"],
+      correct: 1,
+      explain: "29 is divisible only by 1 and 29."
+    },
+    {
+      q: "If a number is divisible by 2, then it must be:",
+      options: ["Odd", "Even", "Prime", "Negative"],
+      correct: 1,
+      explain: "Divisible by 2 means last digit is even."
+    },
+    {
+      q: "The value of π (pi) is approximately:",
+      options: ["2.14", "3.14", "4.14", "5.14"],
+      correct: 1,
+      explain: "π ≈ 3.14159"
+    },
+    {
+      q: "Which is the correct formula for area of a circle?",
+      options: ["2πr", "πr²", "πd", "r²"],
+      correct: 1,
+      explain: "Area = πr²"
+    },
+    {
+      q: "What is the LCM of 6 and 8?",
+      options: ["12", "16", "24", "48"],
+      correct: 2,
+      explain: "LCM(6,8)=24"
+    },
+    {
+      q: "If you divide any number by 1, you get:",
+      options: ["0", "Same number", "Infinity", "Double"],
+      correct: 1,
+      explain: "n ÷ 1 = n"
+    },
+    {
+      q: "The square root of 144 is:",
+      options: ["10", "11", "12", "13"],
+      correct: 2,
+      explain: "12 × 12 = 144"
+    },
+    {
+      q: "Which is an example of an irrational number?",
+      options: ["1/2", "0.25", "√2", "3/4"],
+      correct: 2,
+      explain: "√2 is irrational."
+    }
+  ];
+
+  // ---------- MODES ----------
+  function applyMode(){
+    const mode = document.getElementById("mode").value;
+    const tag = document.getElementById("modeTag");
+
+    if(mode === "normal"){ time = 60; tag.textContent = "Mode: Normal (60s)"; }
+    if(mode === "speed"){ time = 30; tag.textContent = "Mode: Speed (30s)"; }
+    if(mode === "hard"){ time = 45; tag.textContent = "Mode: Hard (45s)"; }
+    if(mode === "exam"){ time = 90; tag.textContent = "Mode: Exam (90s)"; }
+
+    document.getElementById("timeLeft").textContent = time;
+  }
+
+  // ---------- GAME ----------
+  function startGame(){
+    resetSession();
+    isRunning = true;
+    newQuestion();
+    startTimer();
+    focusAnswer();
+    setMsg("Game started! 🔥 Best of luck!", "good");
+  }
+
+  function resetSession(){
+    stopTimer();
+    isRunning = false;
+    session = {score:0,total:0,correct:0};
+    updateStats();
+    document.getElementById("questionText").textContent = "Press Start";
+    document.getElementById("answer").value = "";
+    document.getElementById("history").innerHTML = "";
+    document.getElementById("mcqButtons").innerHTML = "";
+    hideMCQ();
+    applyMode();
+    setMsg("", "");
+  }
+
+  function startTimer(){
+    stopTimer();
+    document.getElementById("timeLeft").textContent = time;
+
+    timer = setInterval(()=>{
+      time--;
+      document.getElementById("timeLeft").textContent = time;
+
+      if(time <= 0){
+        stopTimer();
+        isRunning = false;
+        sfxTimeUp();
+        endGame();
+      }
+    },1000);
+  }
+
+  function stopTimer(){
+    if(timer) clearInterval(timer);
+    timer = null;
+  }
+
+  function endGame(){
+    setMsg("⏰ Time up! Game ended. Save your progress 👇", "warn");
+    document.getElementById("questionText").textContent = "Game Over";
+    hideMCQ();
+  }
+
+  function rand(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+  }
+
+  function forceNewQuestion(){
+    if(!isRunning) return;
+    newQuestion();
+  }
+
+  function newQuestion(){
+    if(!isRunning) return;
+
+    const type = document.getElementById("type").value;
+    const mode = document.getElementById("mode").value;
+
+    // Decide Math or Theory
+    let askTheory = false;
+
+    if(type === "theory") askTheory = true;
+    else if(type === "math") askTheory = false;
+    else {
+      // mix: 35% theory
+      askTheory = Math.random() < 0.35;
+    }
+
+    if(askTheory){
+      makeTheoryQuestion();
+      return;
+    }
+
+    // --- Math question ---
+    showMath();
+    let a,b,ans,q;
+    let max = 20;
+    if(mode==="normal") max=30;
+    if(mode==="speed") max=20;
+    if(mode==="hard") max=90;
+    if(mode==="exam") max=60;
+
+    const mathTypes = ["add","sub","mul","div","square","percent"];
+    const t = mathTypes[rand(0, mathTypes.length-1)];
+
+    if(t==="add"){
+      a=rand(1,max); b=rand(1,max);
+      ans=a+b; q=`${a} + ${b} = ?`;
+    }
+    else if(t==="sub"){
+      a=rand(1,max); b=rand(1,max);
+      if(b>a){let tmp=a;a=b;b=tmp;}
+      ans=a-b; q=`${a} - ${b} = ?`;
+    }
+    else if(t==="mul"){
+      a=rand(2,Math.floor(max/2)); b=rand(2,Math.floor(max/2));
+      ans=a*b; q=`${a} × ${b} = ?`;
+    }
+    else if(t==="div"){
+      b=rand(2,12);
+      ans=rand(2,12);
+      a=b*ans;
+      q=`${a} ÷ ${b} = ?`;
+    }
+    else if(t==="square"){
+      a=rand(2,18);
+      ans=a*a;
+      q=`${a}² = ?`;
+    }
+    else if(t==="percent"){
+      a=rand(10,90);
+      b=rand(50,500);
+      ans=(a*b)/100;
+      q=`${a}% of ${b} = ?`;
+    }
+
+    currentQuestion = { kind:"math", q, ans };
+    document.getElementById("questionText").textContent = q;
+    document.getElementById("answer").value = "";
+    focusAnswer();
+  }
+
+  function makeTheoryQuestion(){
+    showMCQ();
+
+    const item = THEORY[rand(0, THEORY.length-1)];
+    currentQuestion = { kind:"theory", ...item };
+
+    document.getElementById("questionText").textContent = "📘 " + item.q;
+
+    const mcq = document.getElementById("mcqButtons");
+    mcq.innerHTML = "";
+
+    item.options.forEach((opt, idx)=>{
+      const btn = document.createElement("button");
+      btn.textContent = opt;
+      btn.onclick = ()=> checkMCQ(idx);
+      mcq.appendChild(btn);
+    });
+  }
+
+  function showMCQ(){
+    document.getElementById("mathArea").classList.add("hidden");
+    document.getElementById("mcqArea").classList.remove("hidden");
+  }
+
+  function hideMCQ(){
+    document.getElementById("mcqArea").classList.add("hidden");
+    document.getElementById("mathArea").classList.remove("hidden");
+  }
+
+  function showMath(){
+    hideMCQ();
+  }
+
+  function checkMCQ(choice){
+    if(!isRunning) return;
+
+    session.total++;
+
+    if(choice === currentQuestion.correct){
+      session.correct++;
+      session.score += 10;
+      sfxCorrect();
+      setMsg("Correct! ✅ +10", "good");
+      addHistory(currentQuestion.q, currentQuestion.options[choice], currentQuestion.options[currentQuestion.correct], true, currentQuestion.explain);
+    }else{
+      session.score -= 5;
+      sfxWrong();
+      setMsg("Wrong ❌ (-5)", "bad");
+      addHistory(currentQuestion.q, currentQuestion.options[choice], currentQuestion.options[currentQuestion.correct], false, currentQuestion.explain);
+    }
+
+    updateStats();
+
+    if(document.getElementById("autoNext").checked){
+      setTimeout(()=> newQuestion(), 500);
+    }
+  }
+
+  function checkAnswer(){
+    if(!isRunning){
+      setMsg("Press Start first 😄", "bad");
+      return;
+    }
+
+    if(!currentQuestion || currentQuestion.kind !== "math"){
+      setMsg("This is a Theory question. Choose an option 👇", "warn");
+      return;
+    }
+
+    const userAnsRaw = document.getElementById("answer").value.trim();
+    if(userAnsRaw===""){
+      setMsg("Type an answer first!", "bad");
+      return;
+    }
+
+    const userAns = Number(userAnsRaw);
+    const correctAns = currentQuestion.ans;
+
+    session.total++;
+
+    let ok = Math.abs(userAns - correctAns) < 0.0001;
+
+    if(ok){
+      session.correct++;
+      session.score += 10;
+      sfxCorrect();
+      setMsg("Correct! ✅ +10", "good");
+      addHistory(currentQuestion.q, userAnsRaw, correctAns, true);
+    }else{
+      session.score -= 5;
+      sfxWrong();
+      setMsg(`Wrong ❌ (-5) Correct: ${correctAns}`, "bad");
+      addHistory(currentQuestion.q, userAnsRaw, correctAns, false);
+    }
+
+    updateStats();
+
+    if(document.getElementById("autoNext").checked){
+      setTimeout(()=> newQuestion(), 450);
+    }
+  }
+
+  function skipQuestion(){
+    if(!isRunning) return;
+    session.total++;
+    session.score -= 2;
+    setMsg("Skipped (-2). Next question 👇", "warn");
+    updateStats();
+    setTimeout(()=> newQuestion(), 350);
+  }
+
+  function updateStats(){
+    document.getElementById("score").textContent = session.score;
+    document.getElementById("total").textContent = session.total;
+    document.getElementById("correct").textContent = session.correct;
+
+    let acc = 0;
+    if(session.total>0) acc = (session.correct/session.total)*100;
+    document.getElementById("accuracy").textContent = acc.toFixed(1) + "%";
+  }
+
+  function addHistory(q, userAns, correctAns, ok, explain=""){
+    const box = document.getElementById("history");
+    const div = document.createElement("div");
+    div.className = "log";
+    div.innerHTML = `
+      <b>${ok ? "✅ Correct" : "❌ Wrong"}</b><br/>
+      Q: ${q}<br/>
+      Your: ${userAns} • Correct: ${correctAns}
+      ${explain ? `<br/><span style="opacity:0.75;">Explanation: ${explain}</span>` : ""}
+    `;
+    box.prepend(div);
+  }
+
+  function setMsg(text, cls){
+    const msg = document.getElementById("msg");
+    msg.textContent = text;
+    msg.className = "msg " + cls;
+  }
+
+  function focusAnswer(){
+    setTimeout(()=>{
+      const a = document.getElementById("answer");
+      if(!a.classList.contains("hidden")) a.focus();
+    }, 60);
+  }
+
+  function enterSubmit(e){
+    if(e.key === "Enter") checkAnswer();
+  }
+
+  // ---------- SAVE ----------
+  function saveProgress(){
+    if(!currentUser){
+      alert("No user logged in!");
+      return;
+    }
+
+    const players = getPlayers();
+    const idx = players.findIndex(p => p.name===currentUser.name && p.className===currentUser.className);
+    if(idx === -1){
+      alert("User not found in storage!");
+      return;
+    }
+
+    let acc = 0;
+    if(session.total>0) acc = (session.correct/session.total)*100;
+
+    if(session.score > players[idx].bestScore) players[idx].bestScore = session.score;
+    if(acc > players[idx].bestAccuracy) players[idx].bestAccuracy = acc;
+
+    players[idx].totalPlayed += 1;
+    players[idx].lastPlayed = new Date().toLocaleString();
+
+    setPlayers(players);
+    currentUser = players[idx];
+
+    document.getElementById("bestScore").textContent = currentUser.bestScore;
+    refreshSavedPlayers();
+
+    alert("Progress saved successfully ✅");
+  }
+
+  // Init
+  refreshSavedPlayers();
+</script>
+</body>
+</html>
